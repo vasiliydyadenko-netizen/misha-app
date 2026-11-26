@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>СоветыВСпортеОтМиши</title>
+<style>
+:root{--bg:#0b0d10;--cd:#14181f;--cd2:#1b2029;--tx:#e8edf5;--dm:#8b97a8;--ac:#4dd4a6;--ac2:#5aa9ff;--wn:#ff6b6b;--b:#1e242e;--b2:#262e3a;--grn:#4dd4a6;--red:#ff8b8b;--yel:#ffb65a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:0 0 100px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:18px;letter-spacing:-0.5px}h1 span{color:var(--ac)}
+.sig{font-size:10px;color:var(--dm);margin-top:2px;display:flex;justify-content:space-between}
+main{padding:14px;max-width:800px;margin:0 auto}
+.card{background:var(--cd);border:1px solid var(--b);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--dm)}
+label{display:block;font-size:12px;color:var(--dm);margin:10px 0 5px}
+input,select{width:100%;background:var(--cd2);border:1px solid var(--b2);color:var(--tx);border-radius:10px;padding:11px 12px;font-size:15px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--ac)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:var(--ac);color:#062018;border:0;border-radius:11px;padding:13px;font-size:15px;font-weight:700;width:100%;margin-top:10px;cursor:pointer;font-family:inherit}
+button.ghost{background:var(--cd2);color:var(--tx);border:1px solid var(--b2)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi div{background:var(--cd2);border-radius:10px;padding:11px}
+.kpi b{display:block;font-size:20px;color:var(--ac)}
+.kpi i{font-style:normal;font-size:11px;color:var(--dm)}
+.note{font-size:12px;color:var(--dm);margin-top:8px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(8,1fr);background:var(--cd);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:var(--dm);font-size:9px;padding:10px 1px;margin:0;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button.on{color:var(--ac)}
+nav button em{font-style:normal;font-size:16px}
+.hide{display:none!important}
+.bar{height:10px;background:var(--b);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar span{display:block;height:100%;background:var(--ac);transition:width .3s}
+.chart{width:100%;height:200px;display:block}
+.chart .grid{stroke:var(--b);stroke-width:1}
+.chart .line{fill:none;stroke:var(--ac);stroke-width:3;stroke-linejoin:round}
+.chart .dot{fill:var(--ac)}
+.item-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b);font-size:14px;align-items:center}
+.item-row:last-child{border:0}
+.item-row .inf{font-size:11px;color:var(--dm);margin-top:3px}
+.ex-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b);gap:10px;flex-wrap:wrap}
+.ex-row:last-child{border:0}
+.ex-name{flex:1;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--cd);border:1px solid var(--b);border-radius:16px;padding:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto}
+.video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin-top:10px;border-radius:10px;background:#000;width:100%}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+#loginScreen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:var(--cd);border:1px solid var(--b);border-radius:20px;padding:24px;max-width:400px;width:100%}
+.profile-list{margin-bottom:15px;max-height:150px;overflow-y:auto}
+.profile-item{background:var(--cd2);padding:10px 14px;border-radius:10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid var(--b2)}
+#scannerModal{position:fixed;inset:0;background:#000;z-index:10000;display:none;flex-direction:column}
+#scannerVideo{width:100%;flex:1;object-fit:cover}
+.scan-hint{color:#fff;text-align:center;padding:20px;font-size:16px;background:rgba(0,0,0,0.7)}
+.scan-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.2);border:0;color:#fff;font-size:30px;width:50px;height:50px;border-radius:50%;cursor:pointer;z-index:10001}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <h1 style="margin-top:0">Советы<span style="color:var(--ac)">ВСпорте</span>ОтМиши</h1>
+    <div id="profilesList" class="profile-list hide"></div>
+    <label>Ваше имя</label>
+    <input id="newProfileName" type="text" placeholder="Например, Фредди" autocomplete="off">
+    <button id="createProfileBtn">Войти</button>
+  </div>
+</div>
+
+<div id="app" class="hide">
+<header>
+  <div>
+    <h1>Советы<span>ВСпорте</span>ОтМиши</h1>
+    <div class="sig">Разработчик: <b>vishtorf</b></div>
+  </div>
+  <div style="text-align:right;font-size:12px;color:var(--dm)">
+    <b id="currentUserName" style="color:var(--tx);display:block;font-size:14px">...</b>
+    <button style="background:none;border:0;color:var(--wn);font-size:11px;cursor:pointer;text-decoration:underline;padding:0;margin-top:2px;width:auto" id="logoutBtn">Сменить</button>
+  </div>
+</header>
+
+<main>
+<!-- КБЖУ И ЦЕЛЬ -->
+<section id="tab-calc">
+  <div class="card">
+    <h2>Мой прогресс</h2>
+    <div class="row" style="text-align:center">
+      <div>
+        <div class="note" style="margin:0">Текущий вес</div>
+        <div style="font-size:24px;font-weight:800;color:var(--ac)" id="dispCurrentW">-- кг</div>
+      </div>
+      <div>
+        <div class="note" style="margin:0">Цель</div>
+        <div style="font-size:24px;font-weight:800;color:var(--ac2)" id="dispTargetW">-- кг</div>
+      </div>
+    </div>
+    <div class="bar"><span id="progressBar" style="width:0%"></span></div>
+    <div class="note" id="progressText" style="text-align:center">Введите вес и цель во вкладке «Вес»</div>
+  </div>
+
+  <div class="card">
+    <h2>Расчет КБЖУ</h2>
+    <div class="row">
+      <div><label>Пол</label><select id="sex"><option value="m">М</option><option value="f">Ж</option></select></div>
+      <div><label>Возраст</label><input id="age" type="number" value="30"></div>
+    </div>
+    <div class="row">
+      <div><label>Рост, см</label><input id="h" type="number" value="178"></div>
+      <div><label>Активность</label><select id="act"><option value="1.2">Сидячая</option><option value="1.375" selected>Лёгкая</option><option value="1.55">Средняя</option></select></div>
+    </div>
+    <button id="calcBtn">Рассчитать норму и меню</button>
+  </div>
+  <div id="calcOut"></div>
+</section>
+
+<!-- ТРЕНИРОВКИ -->
+<section id="tab-train" class="hide">
+  <div class="card">
+    <h2>План тренировок на неделю</h2>
+  </div>
+  <div id="trainOut"></div>
+</section>
+
+<!-- МЕНЮ -->
+<section id="tab-menu" class="hide">
+  <div class="card">
+    <h2>Меню на сегодня</h2>
+    <p class="note">Меню сгенерировано под вашу норму. Нажмите «×», чтобы удалить или заменить продукт.</p>
+    <button class="ghost" id="regenMenuBtn" style="margin-top:5px">Сгенерировать меню заново</button>
+  </div>
+  <div id="menuOut"></div>
+</section>
+
+<!-- ЕДА -->
+<section id="tab-food" class="hide">
+  <div class="card">
+    <h2>Дневник питания (что реально съели)</h2>
+    <div class="row">
+      <div><button class="ghost" id="scanBtn" style="margin:0">📷 Сканер (QR)</button></div>
+      <div><button class="ghost" id="manualAddBtn" style="margin:0">✍️ Вручную</button></div>
+    </div>
+    <label style="margin-top:10px">Поиск продуктов</label>
+    <input id="foodQ" type="text" placeholder="Курица, творог, гречка…" autocomplete="off">
+    <div id="foodSug" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px">
+      <div><label>Граммы</label><input id="foodG" type="number" value="100"></div>
+      <div style="display:flex;align-items:flex-end"><button id="foodAdd" style="margin:0">Добавить</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Съедено сегодня</h2>
+    <div class="kpi"><div><b id="dKcal">0</b><i>ккал / <span id="dTarget">2000</span></i></div><div><b id="dLeft">0</b><i>осталось</i></div></div>
+    <div id="dietList" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<!-- МАГАЗИНЫ -->
+<section id="tab-store" class="hide">
+  <div class="card">
+    <h2>Где покупать</h2>
+    <div id="storeOut"></div>
+  </div>
+</section>
+
+<!-- ВЕС -->
+<section id="tab-weight" class="hide">
+  <div class="card">
+    <h2>Запись веса и цели</h2>
+    <div class="row">
+      <div><label>Текущий вес, кг</label><input id="wInput" type="number" step="0.1"></div>
+      <div><label>Цель, кг</label><input id="targetInput" type="number" step="0.1"></div>
+    </div>
+    <button id="wSave">Сохранить замер</button>
+  </div>
+  <div class="card"><h2>График веса</h2><svg class="chart" id="wChart" viewBox="0 0 320 200" preserveAspectRatio="none"></svg></div>
+</section>
+
+<!-- ТРЕНЕР -->
+<section id="tab-coach" class="hide">
+  <div class="card">
+    <h2>Корректировка на основе съеденного</h2>
+    <div style="font-size:13px;line-height:1.6" id="coachOut"></div>
+  </div>
+</section>
+
+<!-- ЕЩЕ -->
+<section id="tab-more" class="hide">
+  <div class="card">
+    <h2>Первая помощь при травме</h2>
+    <div style="background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:10px;padding:12px;margin-top:10px">
+      <h3 style="margin:0 0 10px;color:var(--wn);font-size:14px">ПРОТОКОЛ RICE:</h3>
+      <ul style="margin:0;padding-left:20px;font-size:13px;line-height:1.8">
+        <li><b>R (Rest)</b> — Покой. Прекратите тренировку.</li>
+        <li><b>I (Ice)</b> — Лед. Приложите на 15-20 мин.</li>
+        <li><b>C (Compression)</b> — Давление. Наложите бинт.</li>
+        <li><b>E (Elevation)</b> — Приподнимите выше сердца.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-tab="calc" class="on"><em>🔥</em>КБЖУ</button>
+  <button data-tab="train"><em>🏋️</em>Зал</button>
+  <button data-tab="menu"><em>🍽</em>Меню</button>
+  <button data-tab="food"><em>🥗</em>Еда</button>
+  <button data-tab="store"><em>🛒</em>Магазины</button>
+  <button data-tab="weight"><em>⚖️</em>Вес</button>
+  <button data-tab="coach"><em>🎯</em>Тренер</button>
+  <button data-tab="more"><em>🚑</em>Ещё</button>
+</nav>
+</div>
+
+<!-- МОДАЛКА РЕЦЕПТОВ -->
+<div id="recipeModal" class="modal hide">
+  <div class="modal-box">
+    <h2 id="rTitle" style="margin-top:0;color:var(--ac)">Рецепт</h2>
+    <div id="rContent" style="font-size:14px;line-height:1.6"></div>
+    <button class="ghost" onclick="document.getElementById('recipeModal').classList.add('hide')" style="margin-top:15px">Закрыть</button>
+  </div>
+</div>
+
+<!-- МОДАЛКА СКАНЕРА -->
+<div id="scannerModal">
+  <button class="scan-close" onclick="closeScanner()">×</button>
+  <video id="scannerVideo" autoplay playsinline></video>
+  <div class="scan-hint">Наведите камеру на QR или штрихкод</div>
+</div>
+
+<script>
+"use strict";
+
+/* База продуктов (с штрихкодами) */
+const FOOD = {
+  chicken: { n: "Куриная грудка", k: 165, p: 31, f: 3.6, c: 0, price: "400 ₽/кг", store: "ВкусВилл", recipe: "Запекать 25 мин при 200°C.", barcode: "111" },
+  beef: { n: "Говядина", k: 250, p: 26, f: 15, c: 0, price: "700 ₽/кг", store: "Азбука Вкуса", recipe: "Тушить 1.5 часа.", barcode: "222" },
+  egg: { n: "Яйцо", k: 155, p: 13, f: 11, c: 1.1, price: "120 ₽/10 шт", store: "Пятёрочка", recipe: "Варить 4-9 мин.", barcode: "333" },
+  cottage: { n: "Творог 5%", k: 121, p: 17, f: 5, c: 3, price: "90 ₽/200г", store: "Простоквашино", recipe: "Сырники: 200г + яйцо + мука.", barcode: "444" },
+  buckwheat: { n: "Гречка", k: 343, p: 13, f: 3.4, c: 62, price: "80 ₽/кг", store: "Магнит", recipe: "1:2, варить 15 мин.", barcode: "555" },
+  rice: { n: "Рис", k: 337, p: 7, f: 2.7, c: 72, price: "110 ₽/кг", store: "Лента", recipe: "Варить 35 мин.", barcode: "666" },
+  salmon: { n: "Лосось", k: 208, p: 20, f: 13, c: 0, price: "1500 ₽/кг", store: "ВкусВилл", recipe: "Запекать 15 мин.", barcode: "777" },
+  broccoli: { n: "Брокколи", k: 34, p: 2.8, f: 0.4, c: 7, price: "250 ₽/кг", store: "Перекрёсток", recipe: "На пару 5 мин.", barcode: "888" },
+  apple: { n: "Яблоко", k: 52, p: 0.3, f: 0.2, c: 14, price: "120 ₽/кг", store: "Дикси", recipe: "Помыть.", barcode: "999" },
+  banana: { n: "Банан", k: 89, p: 1.1, f: 0.3, c: 23, price: "90 ₽/кг", store: "Пятёрочка", recipe: "Очистить.", barcode: "000" }
+};
+
+const TRAIN_PLAN = [
+  { day: "Пн", title: "Ноги", exercises: [{name:"Приседания", sets:"3х12", video:"https://www.youtube.com/embed/MLoBqY_5K9k"}] },
+  { day: "Вт", title: "Кардио", exercises: [{name:"Ходьба", sets:"45 мин", video:""}] },
+  { day: "Ср", title: "Верх", exercises: [{name:"Отжимания", sets:"3х10", video:"https://www.youtube.com/embed/IODxDxX7oi4"}] },
+  { day: "Чт", title: "Отдых", exercises: [] },
+  { day: "Пт", title: "Спина", exercises: [{name:"Румынская тяга", sets:"4х10", video:"https://www.youtube.com/watch?v=2SHsk9AzdjA"}] },
+  { day: "Сб", title: "Кардио", exercises: [{name:"Плавание", sets:"40 мин", video:""}] },
+  { day: "Вс", title: "Отдых", exercises: [] }
+];
+
+/* Утилиты */
+function G(k,d){try{const r=localStorage.getItem('misha_'+k);return r?JSON.parse(r):d}catch(e){return d}}
+function S(k,v){try{localStorage.setItem('misha_'+k,JSON.stringify(v))}catch(e){}}
+const $=id=>document.getElementById(id);
+
+/* Профили */
+let CURRENT_USER = localStorage.getItem('misha_user') || null;
+if(CURRENT_USER){
+  $('loginScreen').classList.add('hide'); $('app').classList.remove('hide'); $('currentUserName').textContent = CURRENT_USER; initApp();
+} else {
+  const list = JSON.parse(localStorage.getItem('misha_users_list')) || [];
+  if(list.length>0){ $('profilesList').classList.remove('hide'); $('profilesList').innerHTML = list.map(u=>`<div class="profile-item" onclick="loginAs('${u}')"><b>${u}</b> <span style="color:var(--ac)">Войти →</span></div>`).join(''); }
+}
+$('createProfileBtn').onclick = ()=>{ const n = $('newProfileName').value.trim(); if(!n) return; const u = JSON.parse(localStorage.getItem('misha_users_list')) || []; if(!u.includes(n)){u.push(n);localStorage.setItem('misha_users_list',JSON.stringify(u))} loginAs(n); };
+$('logoutBtn').onclick = ()=>{localStorage.removeItem('misha_user');location.reload()};
+function loginAs(name){localStorage.setItem('misha_user',name);location.reload()}
+
+/* Навигация */
+function tab(name){
+  ['calc','train','menu','food','store','weight','coach','more'].forEach(t=>{ const el=$('tab-'+t);if(el) el.classList.toggle('hide',t!==name); });
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  window.scrollTo({top:0});
+  if(name==='train') renderTrain();
+  if(name==='menu') renderMenu();
+  if(name==='food') renderDiet();
+  if(name==='store') renderStore();
+  if(name==='weight'){renderWeightChart();}
+  if(name==='coach') renderCoach();
+  if(name==='calc') updateProgress();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+function initApp(){
+  tab('calc');
+  renderTrain();
+  renderDiet();
+  renderStore();
+  updateProgress();
+  renderWeightChart();
+  renderMenu();
+}
+
+/* Прогресс и Вес */
+function updateProgress(){
+  const wData = G('weight', []);
+  const target = G('targetW', null);
+  let currW = wData.length ? wData[wData.length-1].w : null;
+  
+  $('dispCurrentW').textContent = currW ? currW + " кг" : "-- кг";
+  $('dispTargetW').textContent = target ? target + " кг" : "-- кг";
+  
+  if(currW && target && currW > target) {
+    const startW = wData[0].w;
+    const percent = Math.max(0, Math.min(100, ((startW - currW) / (startW - target)) * 100));
+    $('progressBar').style.width = percent + "%";
+    $('progressText').innerHTML = `Осталось: <b>${(currW - target).toFixed(1)} кг</b> (~${Math.ceil((currW-target)/0.5)} нед.)`;
+  } else if(currW && target && currW <= target) {
+    $('progressBar').style.width = "100%";
+    $('progressText').innerHTML = `<b style="color:var(--ac)">Цель достигнута!</b>`;
+  }
+}
+$('wSave').onclick = () => {
+  const v = +$('wInput').value, t = +$('targetInput').value;
+  if(v > 30 && v < 300){
+    const data = G('weight', []), d = new Date().toISOString().split('T')[0];
+    const i = data.findIndex(x => x.d === d);
+    if (i >= 0) data[i].w = v; else data.push({ d, w: v });
+    data.sort((a, b) => a.d.localeCompare(b.d)); S('weight', data); $('wInput').value = '';
+  }
+  if(t > 30 && t < 300){ S('targetW', t); $('targetInput').value = ''; }
+  renderWeightChart(); updateProgress();
+};
+function renderWeightChart() {
+  const data = G('weight', []), svg = $('wChart');
+  if (data.length < 2) { svg.innerHTML = '<text x="160" y="100" fill="#8b97a8" text-anchor="middle">Нужно ≥2 записей</text>'; return; }
+  const W = 320, H = 200, p = 30, ws = data.map(x => x.w);
+  const mn = Math.min(...ws) - 1, mx = Math.max(...ws) + 1;
+  let g = ''; for (let i = 0; i <= 4; i++) { const y = p + (H - p * 2) * (i / 4); g += `<line class="grid" x1="${p}" y1="${y}" x2="${W - p}" y2="${y}"/>`; }
+  const xs = i => p + (W - p * 2) * (i / (data.length - 1)), ys = v => p + (H - p * 2) * (1 - (v - mn) / (mx - mn));
+  svg.innerHTML = g + `<polyline class="line" points="${data.map((d, i) => `${xs(i)},${ys(d.w)}`).join(' ')}"/>` + data.map((d, i) => `<circle class="dot" cx="${xs(i)}" cy="${ys(d.w)}" r="4"/>`).join('');
+}
+
+/* КБЖУ */
+$('calcBtn').onclick = () => {
+  const sex = $('sex').value, age = +$('age').value, h = +$('h').value, act = +$('act').value;
+  const wData = G('weight', []), w = wData.length ? wData[wData.length-1].w : 85;
+  const bmr = sex === 'm' ? 10 * w + 6.25 * h - 5 * age + 5 : 10 * w + 6.25 * h - 5 * age - 161;
+  const targetKcal = Math.max(sex === 'm' ? 1500 : 1200, (bmr * act) * 0.85);
+  S('calTarget', Math.round(targetKcal));
+  $('calcOut').innerHTML = `<div class="card"><div class="kpi"><div style="grid-column:span 2;background:rgba(77,212,166,.15)"><b>${Math.round(targetKcal)} ккал</b><i>Цель</i></div></div></div>`;
+  generateMenu();
+};
+
+/* Генератор меню */
+function generateMenu(){
+  const targetKcal = G('calTarget', 2000);
+  const ratio = targetKcal / 2000;
+  const dayItems = [
+    {key: 'egg', g: Math.round(150 * ratio)},
+    {key: 'buckwheat', g: Math.round(100 * ratio)},
+    {key: 'chicken', g: Math.round(180 * ratio)},
+    {key: 'broccoli', g: Math.round(150 * ratio)},
+    {key: 'apple', g: Math.round(150 * ratio)}
+  ];
+  S('menuData', dayItems);
+  renderMenu();
+}
+$('regenMenuBtn').onclick = generateMenu;
+
+function renderMenu(){
+  let items = G('menuData', null);
+  if(!items) { generateMenu(); return; }
+  
+  let dayKcal = 0, html = '<div class="card">';
+  items.forEach((it, i) => {
+    const f = FOOD[it.key]; if(!f) return;
+    const kcal = f.k * (it.g / 100); dayKcal += kcal;
+    html += `<div class="item-row">
+      <div onclick="showRecipe('${it.key}')" style="cursor:pointer">
+        <b>${f.n}</b> ${it.g}г <div class="inf">${Math.round(kcal)} ккал · <span style="color:var(--ac2)">рецепт</span></div>
+      </div>
+      <button onclick="removeMenu(${i})" style="width:auto; background:none; color:var(--wn); font-size:18px; padding:0 10px">×</button>
+    </div>`;
+  });
+  html += `</div>
+  <div class="card">
+    <h2>Добавить в меню</h2>
+    <select id="addMenuSelect">
+      ${Object.keys(FOOD).map(k => `<option value="${k}">${FOOD[k].n} (${FOOD[k].k} ккал)</option>`).join('')}
+    </select>
+    <button onclick="addToMenu()" style="margin-top:10px">Добавить продукт</button>
+  </div>`;
+  
+  $('menuOut').innerHTML = html.replace('</div><div class="card">', `<div style="font-size:16px;color:var(--ac);font-weight:bold;margin-bottom:10px">Итого: ${Math.round(dayKcal)} ккал</div></div><div class="card">`);
+}
+
+function removeMenu(i) {
+  let items = G('menuData', []);
+  const f = FOOD[items[i].key];
+  if(confirm(`Удалить "${f.n}" из меню?`)){
+    items.splice(i, 1);
+    S('menuData', items);
+    renderMenu();
+  }
+}
+
+function addToMenu() {
+  const key = $('addMenuSelect').value;
+  let items = G('menuData', []);
+  items.push({key: key, g: 150}); // добавляем 150г по умолчанию
+  S('menuData', items);
+  renderMenu();
+}
+
+function showRecipe(key){
+  const f = FOOD[key];
+  $('rTitle').textContent = f.n;
+  $('rContent').innerHTML = `<b>Рецепт:</b><br>${f.recipe}`;
+  $('recipeModal').classList.remove('hide');
+}
+
+/* Тренировки */
+function renderTrain(){
+  $('trainOut').innerHTML = TRAIN_PLAN.map(day => `
+    <div class="card" style="background:var(--cd2)">
+      <h3 style="margin:0 0 10px; color:var(--ac)">${day.day} — ${day.title}</h3>
+      ${day.exercises.map(ex => `
+        <div class="ex-row" style="flex-direction:column; align-items:flex-start">
+          <div style="display:flex; justify-content:space-between; width:100%; font-weight:bold;">
+            <span>${ex.name}</span> <span style="color:var(--dm)">${ex.sets}</span>
+          </div>
+          ${ex.video ? `<div class="video-container"><iframe src="${ex.video}" allowfullscreen></iframe></div>` : ''}
+        </div>
+      `).join('')}
+      ${day.exercises.length === 0 ? '<div class="note">Отдых и восстановление</div>' : ''}
+    </div>
+  `).join('');
+}
+
+/* Дневник питания (Сканер и ручной ввод) */
+let foodPick = null;
+$('foodQ').oninput = () => {
+  const q = $('foodQ').value.toLowerCase(), box = $('foodSug');
+  if (!q) { box.innerHTML = ''; return; }
+  const list = Object.entries(FOOD).filter(a => a[1].n.toLowerCase().includes(q)).slice(0, 3);
+  box.innerHTML = list.map(a => `
+    <div class="item-row" onclick="pickFood('${a[0]}')" style="cursor:pointer; background:var(--cd2); padding:10px; border-radius:8px; margin-bottom:5px">
+      <div><b>${a[1].n}</b> <span style="color:var(--ac)">${a[1].k} ккал</span></div>
+      <button onclick="quickAdd('${a[0]}', event)" style="width:auto; padding:5px 10px; margin:0">+100г</button>
+    </div>`).join('');
+};
+function pickFood(key) { foodPick = key; $('foodQ').value = FOOD[key].n; $('foodSug').innerHTML = ''; }
+function quickAdd(key, e) {
+  e.stopPropagation(); const log = G('diet', {}), d = new Date().toISOString().split('T')[0]; if (!log[d]) log[d] = [];
+  log[d].push({ key, g: 100 }); S('diet', log); renderDiet(); $('foodQ').value = ''; $('foodSug').innerHTML = '';
+}
+function renderDiet() {
+  const log = G('diet', {}), d = new Date().toISOString().split('T')[0], items = log[d] || [];
+  const target = G('calTarget', 2000);
+  let sum = 0, html = '';
+  items.forEach((it, i) => {
+    const f = FOOD[it.key]; if (!f) return; const m = it.g / 100; sum += f.k * m;
+    html += `<div class="item-row"><div><b>${f.n}</b> ${it.g}г<div class="inf">${Math.round(f.k * m)} ккал</div></div><button onclick="delDiet(${i})" style="width:auto; background:none; color:var(--wn); font-size:18px; padding:0 10px">×</button></div>`;
+  });
+  $('dietList').innerHTML = html || '<div class="note">Пусто</div>';
+  $('dKcal').textContent = Math.round(sum); $('dTarget').textContent = target; $('dLeft').textContent = Math.max(0, target - Math.round(sum));
+}
+function delDiet(i) { const log = G('diet', {}), d = new Date().toISOString().split('T')[0]; log[d].splice(i, 1); S('diet', log); renderDiet(); }
+
+/* Сканер */
+let videoStream = null, scanInterval = null;
+$('scanBtn').onclick = async () => {
+  try {
+    videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    $('scannerVideo').srcObject = videoStream;
+    $('scannerModal').style.display = 'flex';
+    
+    if ('BarcodeDetector' in window) {
+      const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'qr_code'] });
+      scanInterval = setInterval(async () => {
+        try {
+          const barcodes = await detector.detect($('scannerVideo'));
+          if (barcodes.length > 0) {
+            const code = barcodes[0].rawValue;
+            closeScanner();
+            handleBarcode(code);
+          }
+        } catch(e){}
+      }, 500);
+    } else {
+      alert('Браузер не поддерживает сканер. Используйте Chrome.');
+      closeScanner();
+    }
+  } catch (err) { alert('Нет доступа к камере (нужен HTTPS или localhost).'); }
+};
+function closeScanner(){
+  if(scanInterval) clearInterval(scanInterval);
+  if(videoStream) videoStream.getTracks().forEach(t=>t.stop());
+  $('scannerModal').style.display = 'none';
+}
+function handleBarcode(code) {
+  const foundKey = Object.keys(FOOD).find(k => FOOD[k].barcode === code);
+  if (foundKey) {
+    const f = FOOD[foundKey];
+    if(confirm(`Найден продукт: ${f.n} (${f.k} ккал). Добавить 100г в дневник?`)) {
+      const log = G('diet', {}), d = new Date().toISOString().split('T')[0]; if (!log[d]) log[d] = [];
+      log[d].push({ key: foundKey, g: 100 }); S('diet', log); renderDiet();
+    }
+  } else {
+    const name = prompt(`Штрихкод ${code} не найден в базе. Введите название продукта:`);
+    if(!name) return;
+    const kcal = +prompt('Введите калорийность на 100г:');
+    if(!kcal) return;
+    const newKey = 'custom_' + Date.now();
+    FOOD[newKey] = { n: name, k: kcal, p: 0, f: 0, c: 0, price: "-", store: "Свое", recipe: "-", barcode: code };
+    alert('Продукт сохранен! Он добавлен в ваш дневник.');
+    const log = G('diet', {}), d = new Date().toISOString().split('T')[0]; if (!log[d]) log[d] = [];
+    log[d].push({ key: newKey, g: 100 }); S('diet', log); renderDiet();
+  }
+}
+$('manualAddBtn').onclick = () => {
+  const name = prompt('Название продукта:'); if(!name) return;
+  const k = +prompt('Ккал на 100г:'); if(!k) return;
+  const newKey = 'custom_' + Date.now();
+  FOOD[newKey] = { n: name, k: k, p: 0, f: 0, c: 0, price: "-", store: "Свое", recipe: "-", barcode: "" };
+  alert('Добавлено в базу.');
+};
+
+/* Магазины */
+function renderStore() {
+  const stores = {};
+  Object.values(FOOD).forEach(f => { if (!stores[f.store]) stores[f.store] = []; stores[f.store].push(f); });
+  let html = '';
+  for (let store in stores) {
+    html += `<h3 style="color:var(--ac); margin-top:15px; font-size:15px">${store}</h3>`;
+    stores[store].forEach(f => { html += `<div class="item-row"><div>${f.n}</div><div style="color:var(--dm)">${f.price}</div></div>`; });
+  }
+  $('storeOut').innerHTML = html;
+}
+
+/* Тренер (Сравнение плана и факта) */
+function renderCoach() {
+  const target = G('calTarget', 2000);
+  const menuItems = G('menuData', []);
+  const log = G('diet', {}), d = new Date().toISOString().split('T')[0], dietItems = log[d] || [];
+  
+  let menuKcal = 0; menuItems.forEach(it => { if(FOOD[it.key]) menuKcal += FOOD[it.key].k * (it.g / 100); });
+  let dietKcal = 0; dietItems.forEach(it => { if(FOOD[it.key]) dietKcal += FOOD[it.key].k * (it.g / 100); });
+  
+  let text = `<b>Сравнение:</b><br>План на сегодня: <b>${Math.round(menuKcal)} ккал</b><br>Реально съедено: <b>${Math.round(dietKcal)} ккал</b><br><br>`;
+  
+  if(dietKcal > menuKcal + 100) {
+    text += `<span style="color:var(--wn)">⚠️ Вы превысили план на ${Math.round(dietKcal - menuKcal)} ккал.</span><br>`;
+    text += `Рекомендация: завтра уменьшите порцию гарнира (крупы/картофеля) на 50г или добавьте 30 минут ходьбы.`;
+  } else if(dietKcal < menuKcal - 200 && dietKcal > 0) {
+    text += `<span style="color:var(--yel)">⚠️ Вы недоели ${Math.round(menuKcal - dietKcal)} ккал.</span><br>`;
+    text += `Рекомендация: добавьте перекус из яблока и 30г орехов, чтобы не замедлить метаболизм.`;
+  } else if (dietKcal > 0) {
+    text += `<span style="color:var(--ac)">✅ Отлично! Вы в рамках плана.</span>`;
+  } else {
+    text += `<span class="note">Заполните дневник питания, чтобы увидеть корректировку.</span>`;
+  }
+  
+  $('coachOut').innerHTML = text;
+}
+</script>
+</body>
+</html>
